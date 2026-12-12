@@ -1,5 +1,6 @@
 import pandas as pd 
 from .email_message import Email 
+import random 
 
 def load_email_from_enron (path:str) -> list[Email]: 
     df = pd.read_csv(path)
@@ -17,5 +18,17 @@ def remove_duplicate_emails(emails: list[Email]) -> list[Email]:
             unique_emails.remove(email) 
         unique_text.append(email.get_text())
     return unique_emails 
+
+def split_emails(emails:list[Email], test_ratio =0.2, seed= 42) -> tuple[list[Email],list[Email]]:
+    suffled = emails.copy()
+    rng = random.Random(seed)
+    rng.shuffle(suffled)
+    n_test = int(len(emails)*0.2)
+    test = suffled[:n_test]
+    train = suffled[n_test:]
+    return (train,test)
+
+
+
 
 
