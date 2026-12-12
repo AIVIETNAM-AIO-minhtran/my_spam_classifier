@@ -6,11 +6,11 @@ class Preprocessor:
         self.remove_words = set(remove_words)
         self.min_char = min_char
 
-    def tokenize_emails(self, emails):
+    def tokenize_emails(self, emails: list[Email]):
         TOKEN_RE = re.compile(r"[a-z0-9]+(?:'[a-z]+)*")
         tokenized_emails  = []
         for email in emails: 
-           tokenized_email = TOKEN_RE.findall(email.message.lower())
+           tokenized_email = TOKEN_RE.findall(email.get_text().lower())
            for index, word in enumerate(tokenized_email):
                if  word.isdigit():
                    tokenized_email[index] = "<num>"
