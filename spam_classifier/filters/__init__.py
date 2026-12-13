@@ -1,1 +1,2 @@
 from .always_not_spam_filter import AlwaysNotSpam
+from .word_score_filter import WordScoreFilter

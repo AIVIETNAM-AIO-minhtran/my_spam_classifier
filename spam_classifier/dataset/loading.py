@@ -4,6 +4,7 @@ import random
 
 def load_email_from_enron (path:str) -> list[Email]: 
     df = pd.read_csv(path)
+    df["Spam/Ham"] = df["Spam/Ham"] =="spam"
     emails = []
     for row in df.to_dict('records'):
         row_list = list(row.items())

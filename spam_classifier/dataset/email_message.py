@@ -6,4 +6,4 @@ class Email:
     is_spam: bool = False
 
     def get_text(self) -> str:
-        return self.subject + self.message
+        return self.subject + ' ' +self.message
