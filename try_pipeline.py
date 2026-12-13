@@ -4,13 +4,13 @@ from spam_classifier.filters import AlwaysNotSpam,WordScoreFilter,NaiveBayesFilt
 from spam_classifier.evaluation import Evaluator
 
 #Load, clean, split emails
-emails = load_email_from_enron("tests/test_data/emails.csv")
+emails = load_email_from_enron("data/raw/enron_spam_data.csv")
 cleaned_emails = remove_duplicate_emails(emails)
 train,test = split_emails(cleaned_emails)
-print(f"""Number of emails before remove: {len(emails)}
-          Number of emails after remove {len(cleaned_emails)}
-          Number of train emails: {len(train)}
-          Number of test emails: {len(test)}""")
+# print(f"""Number of emails before remove: {len(emails)}
+#           Number of emails after remove {len(cleaned_emails)}
+#           Number of train emails: {len(train)}
+#           Number of test emails: {len(test)}""")
 
 #Tokenize, remove stop words for email
 keep_all = Preprocessor([])
@@ -27,10 +27,11 @@ filters = {"AlwaysNotSpam":f1,
                "WordScoreFilter":f2,
                "NaiveBayesFilter":f3
 }
+print('Done fitting')
 
 #Evaluate email outputs
 evaluator = Evaluator(test)
-for filter in filters.values():
-    print(f"{filter}: {evaluator.evaluate(filter)}")
+for filter_name,filter in filters.items():
+    print(f"{filter_name}: {evaluator.evaluate(filter)}")
 
 
