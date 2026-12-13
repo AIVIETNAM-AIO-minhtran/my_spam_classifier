@@ -34,9 +34,10 @@ class WordScoreFilter:
 
     def calculate_word_score(self, test_email) -> list[tuple]:
         """Calculate word score by the popular of a word in the spam vs the ham vocabulary. 
-           Return a list of tuple (word,score)"""
+           Return a list of tuple (word,score,freq)"""
         score_list= []
         tokenized_email = self.preprocessor.tokenize_emails([test_email])[0]
+
         for word in tokenized_email:
             if self.spam_counts.get(word,0) + self.ham_counts.get(word,0) > self.min_count:
                 s = self.spam_counts.get(word,0)
@@ -44,11 +45,11 @@ class WordScoreFilter:
                 h = self.ham_counts.get(word,0)
                 H = sum(self.ham_counts.values())
                 word_score = (s/S)/((s/S)+(h/H))
-                score_list.append((word,word_score))
-        return score_list
+                score_list.append((word,round(word_score,4)))
+        return score_list 
 
-    def find_top_spammy_word(self, test_email:Email, k:int=3) -> list[tuple]:
-        score_list = self.calculate_word_score(test_email)
+    def find_top_spammy_words(self, test_email:Email, k:int=3) -> list[tuple]:
+        score_list = set(self.calculate_word_score(test_email))
         if k>len(score_list):
             print(f"There are only {len(score_list)} word scores in this email")
             return score_list
