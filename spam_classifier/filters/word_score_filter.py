@@ -19,7 +19,9 @@ class WordScoreFilter:
                     ham_dict[word]= ham_dict.get(word,0)+ 1 if word in ham_dict else 1
         self.spam_counts = spam_dict
         self.ham_counts = ham_dict
-        return self.spam_counts, self.ham_counts
+        self.spam_num_vocab = sum(spam_dict.values())
+        self.ham_num_vocab = sum(ham_dict.values())
+        return self.spam_counts, self.ham_counts                               
 
     def predict(self, test_email: Email) -> tuple:
         """Calculate prediction based on average word score"""
@@ -41,9 +43,9 @@ class WordScoreFilter:
         for word in tokenized_email:
             if self.spam_counts.get(word,0) + self.ham_counts.get(word,0) > self.min_count:
                 s = self.spam_counts.get(word,0)
-                S = sum(self.spam_counts.values())
+                S = self.spam_num_vocab
                 h = self.ham_counts.get(word,0)
-                H = sum(self.ham_counts.values())
+                H = self.ham_num_vocab
                 word_score = (s/S)/((s/S)+(h/H))
                 score_list.append((word,round(word_score,4)))
         return score_list 

@@ -19,8 +19,11 @@ class NaiveBayesFilter:
                     ham_dict[word]= ham_dict.get(word,0)+ 1 if word in ham_dict else 1
         self.spam_counts = spam_dict
         self.ham_counts = ham_dict
+        self.spam_num_vocab = len(spam_dict)
+        self.ham_num_vocab = len(ham_dict)
         self.vocab_num_words = len(self.spam_counts|self.ham_counts)
         self.calculate_prior_prob(train_emails)
+        
         return self.spam_counts, self.ham_counts
 
     def predict(self, test_email:Email, threshold = 0.5):
@@ -52,17 +55,19 @@ class NaiveBayesFilter:
         log_word_prob_spam_list = []
         tokenized_email = self.preprocessor.tokenize_emails([test_email])[0]
         for word in tokenized_email:
-            if self.spam_counts.get(word,0)+self.ham_counts.get(word,0)>self.min_count: 
-                log_word_prob_spam = math.log((self.spam_counts.get(word,0)+1)/(sum(self.spam_counts.values())+self.vocab_num_words))
+            if self.spam_counts.get(word,0)+self.ham_counts.get(word,0)>=self.min_count: 
+                log_word_prob_spam = math.log((self.spam_counts.get(word,0)+1)/(self.spam_num_vocab +self.vocab_num_words))
                 log_email_prob_spam += log_word_prob_spam 
-                log_word_prob_ham = math.log((self.ham_counts.get(word,0)+1)/(sum(self.ham_counts.values())+self.vocab_num_words))
+                log_word_prob_ham = math.log((self.ham_counts.get(word,0)+1)/(self.vocab_num_words+self.vocab_num_words))
                 log_email_prob_ham += log_word_prob_ham
                 log_word_prob_spam_list.append((word,round(log_word_prob_spam-log_word_prob_ham,4)))
         return (log_email_prob_spam - log_email_prob_ham), log_word_prob_spam_list
 
     def calculate_spam_probability(self,test_email):
         log_score,_ = self.calculate_log_odd(test_email)
-        return 1/(1+math.e**(-log_score))
+        if log_score>0:
+            return 1/(1+math.e**(-log_score))
+        return math.e**(log_score)/(math.e**(log_score)+1)
 
     def find_top_spammy_words(self, test_email, k:int=2):
         _, log_word = self.calculate_log_odd(test_email)
