@@ -1,10 +1,42 @@
 ,Subject,Message,Spam/Ham,Date
-1,Hello,How are you?,ham,2026-11-20
-2,Win a free iPhone!,Click here to claim your prize.,spam,2026-11-21
-3,Meeting Reminder,Don't forget our meeting tomorrow.,ham,2026-11-22
-4,Limited Time Offer,Get 50% off your next purchase.,spam,2026-11-23
-5,Lunch Plans,Are you free for lunch tomorrow?,ham,2026-11-23
-6,Congratulations!,You've won a $100 gift card.,spam,2026-11-23
-7,Dinner Plans,Let grap dinner tomorrow?,ham,2026-11-23
-8,Congratulations!,You've won a tour to Paris!,spam,2026-11-23
-9,Meeting Reminder,Don't forget our meeting tomorrow.,ham,2026-11-22
+1,Win a free prize now,Click now to claim your free prize. You are our lucky winner today!,spam,2026-12-01
+2,Team meeting tomorrow,"Hi team, the project meeting is tomorrow at 10. Please bring your notes.",ham,2026-12-01
+3,Claim your cash bonus,Your cash bonus of 500 dollars is waiting. Click here to claim it now.,spam,2026-12-01
+4,Project report,Please review the project report before the meeting. Send me your comments.,ham,2026-12-01
+5,Limited time offer,"Get 50% discount on every deal. This limited offer ends today, click now.",spam,2026-12-01
+6,Lunch tomorrow,Are you free for lunch tomorrow? We can talk about the project.,ham,2026-12-01
+7,You are a winner,Congratulations winner! Claim your free cash prize before midnight.,spam,2026-12-01
+8,Budget review,The budget review is on Friday. Please update the budget report by then.,ham,2026-12-01
+9,Urgent: verify your account,Your account will be closed. Click the link now to verify your account.,spam,2026-12-01
+10,Meeting notes,Here are the notes from today's meeting. Let me know if I missed anything.,ham,2026-12-01
+11,Free money waiting,Free money is waiting for you. Click now and get your cash today.,spam,2026-12-01
+12,Deadline reminder,Reminder: the project deadline is Friday. Please send your report on time.,ham,2026-12-01
+13,Exclusive deal for you,"An exclusive deal just for you: 70% discount, limited stock, order now.",spam,2026-12-01
+14,Schedule update,I updated the team schedule for next week. Please check the new schedule.,ham,2026-12-01
+15,Double your money,Invest 100 dollars today and double your money in 7 days. Guaranteed cash.,spam,2026-12-01
+16,Call this afternoon,Can we have a quick call this afternoon about the budget?,ham,2026-12-01
+17,Your credit is approved,Your credit card is approved! Click now to claim your free bonus.,spam,2026-12-01
+18,Agenda for Monday,Attached is the agenda for Monday's meeting. Please add your items.,ham,2026-12-01
+19,Lucky winner announcement,You are the lucky winner of a free phone. Claim your prize now.,spam,2026-12-01
+20,Office closed Friday,The office is closed on Friday. The team meeting moves to Thursday.,ham,2026-12-01
+21,Last chance discount,Last chance! Huge discount on every offer. Click now before the deal ends.,spam,2026-12-01
+22,Job offer details,"Thank you for accepting our offer. Your start date is Monday, see the attached details.",ham,2026-12-01
+23,Urgent account update,Urgent: your account needs an update. Verify your account details now.,spam,2026-12-01
+24,Review my draft,Could you review my draft report? I need your comments by tomorrow.,ham,2026-12-01
+25,Cash prize inside,"Open now to see your cash prize. Free entry, every winner gets cash.",spam,2026-12-01
+26,Team lunch,We are having a team lunch on Thursday. Please tell me if you are free.,ham,2026-12-01
+27,Get rich fast,"Make money fast from home. Free signup, earn cash today, click now.",spam,2026-12-01
+28,Project update,Quick update: the project is on schedule. The report draft is almost done.,ham,2026-12-01
+29,Special bonus offer,"Special offer: claim a bonus of 200 dollars. Limited time, act now.",spam,2026-12-01
+30,Notes from the call,Here are my notes from the call with the client. Next meeting is Tuesday.,ham,2026-12-01
+31,Free gift card,You won a free gift card worth 100 dollars. Click to claim your gift now.,spam,2026-12-01
+32,Budget question,I have a question about the budget for the project. Can we meet tomorrow?,ham,2026-12-01
+33,Meeting is not required,"No meeting, no boss. Earn free money from home with this deal.",spam,2026-12-01
+34,Thanks for the meeting,Thanks for the meeting today. I will send the updated report this week.,ham,2026-12-01
+35,Your prize expires today,Your free prize expires today. Claim your prize now or lose it.,spam,2026-12-01
+36,New schedule for review,The review is moved to Wednesday. Please update your schedule.,ham,2026-12-01
+37,Discount on loans,Low rate loans with no credit check. Click now for your cash today.,spam,2026-12-01
+38,Client call notes,The client liked the report. Please prepare the budget for the next call.,ham,2026-12-01
+39,Winner of free vacation,You are a winner of a free vacation. Claim your free trip now.,spam,2026-12-01
+40,Weekly team update,Weekly update: the team finished the report and the budget review.,ham,2026-12-01
+41,Claim your cash bonus,Your cash bonus of 500 dollars is waiting. Click here to claim it now.,spam,2026-12-01
