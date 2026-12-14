@@ -48,12 +48,8 @@ def main():
     print(grid.round(3))
 
 
-
-
-
-
-
-
-
 if __name__=="__main__":
     main()
+
+
+    
