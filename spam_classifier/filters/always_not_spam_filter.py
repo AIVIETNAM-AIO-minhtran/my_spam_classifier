@@ -1,5 +1,5 @@
 from spam_classifier.dataset import Email
-class AlwaysNotSpam:
+class AlwaysNotSpamFilter:
     def __init__(self):
         pass
     def fit(self):

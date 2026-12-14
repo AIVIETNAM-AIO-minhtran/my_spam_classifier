@@ -41,7 +41,7 @@ class WordScoreFilter:
         tokenized_email = self.preprocessor.tokenize_emails([test_email])[0]
 
         for word in tokenized_email:
-            if self.spam_counts.get(word,0) + self.ham_counts.get(word,0) > self.min_count:
+            if self.spam_counts.get(word,0) + self.ham_counts.get(word,0) >= self.min_count:
                 s = self.spam_counts.get(word,0)
                 S = self.spam_num_vocab
                 h = self.ham_counts.get(word,0)

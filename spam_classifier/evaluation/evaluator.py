@@ -14,12 +14,12 @@ class Evaluator:
                 if prediction==label:
                     tp+=1
                 else:
-                    fp+=1
+                    fn+=1
             else:
                 if prediction==label:
                     tn +=1
                 else:
-                    fn+=1
+                    fp+=1
         accuracy = (tp+tn)/(tp+tn+fp+fn) 
         recall = tp/(tp+fn) if tp+fn>0 else 0.0
         precision = tp/(tp+fp) if tp+fp>0 else 0.0
